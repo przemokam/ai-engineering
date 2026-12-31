@@ -116,8 +116,7 @@ and 8.
    one. In Codex a skill starts with `$` instead of `/`. The table at the top of
    `README.md` says which one fits which job.
 5. **Any application, local first.** The template does not care what they build
-   or where it will run. The finished example lives on the template's `example`
-   branch; `docs/LAB.md` is one worked project that goes online with GitHub and
+   or where it will run. `docs/LAB.md` is one worked project that goes online with GitHub and
    Vercel, an example rather than a requirement.
 
 ## Station 2 - one-time setup
@@ -269,7 +268,7 @@ Read `rules/secrets.md` and `rules/review-calibration.md`.
 - A document is a second-class source; running code wins (`rules/facts-only.md`).
   When the agent finds a doc wrong, it fixes it in the same change.
 - `docs/DEPLOYMENT.md` the day they want the project online; `docs/LAB.md` for a
-  worked example; the template's `example` branch for a finished app.
+  worked example.
 
 ## Closing - report and hand-over
 

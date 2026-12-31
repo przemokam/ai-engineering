@@ -418,18 +418,6 @@ Honesty about which rules have teeth:
 | No force push | `.claude/settings.json` denies `git push --force ...` | **Blocks in Claude Code**, for that spelling only. `--force-with-lease` (your own branch, after a rebase) stays allowed. |
 | Everything else in `AGENTS.md` and `rules/` | The agent reading it | **Convention.** It binds by being read, which is why `AGENTS.md` is short. |
 
-## The finished example
-
-The `example` branch was never stripped down. It holds a small, complete
-application - a phishing-report triage queue - built through this exact workflow
-from start to finish. Look there to see what a finished change, reviewed and
-passing every check, actually looks like:
-
-```bash
-git switch example
-npm run verify
-```
-
 ## License
 
 [MIT](LICENSE). Use it, fork it, teach with it.

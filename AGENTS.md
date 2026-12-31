@@ -183,11 +183,7 @@ deliberate interface and never reach inside. A business rule lives in exactly ON
 place; if you find yourself writing the same decision in a second file, that is a
 defect, not thoroughness.
 
-This branch has no domain module yet - see section 8. The `example` branch's
-`src/report-triage/` is a worked instance of the principle: it owns what a verdict
-is, which verdict may follow which, what a valid report looks like, and where
-reports are stored, and the user interface knows none of that. Detail:
-`rules/coding-standards.md` and, on that branch, `docs/adr/ADR-0001-*.md`.
+There is no domain module here yet - see section 8. Detail: `rules/coding-standards.md`.
 
 ---
 
@@ -246,7 +242,3 @@ here yet - that is the point, not an oversight.
 workflow all run today, against the placeholder, exactly as they will against
 whatever gets built here next. `npm run verify` passing on a fresh clone is a fact
 about the harness, not about a feature.
-
-**The `example` branch holds a finished worked example** - a small phishing-report
-triage queue, built with this same workflow end to end. Look there to see what a
-finished change through this process looks like before you build your own.

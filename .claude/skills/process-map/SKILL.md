@@ -34,8 +34,8 @@ money in the bank, and write down the five to ten processes you hear. Recommend 
 that hurts most and comes back most often.
 
 Then settle its edges in one sentence and read it back: **it starts when ..., it ends when ...,
-and it exists so that ...** What is outside gets named and left out. More than about fifteen steps
-means two processes: split it at the point where the work changes hands.
+and it exists so that ...** What is outside gets named and left out. When
+it grows past about fifteen steps, suggest two maps, split where the work changes hands.
 
 Ask where the note goes. In a company base made by `/knowledge-base` it is a note in the area that
 owns the process, and that base's `AGENTS.md` holds for it. Without a base, a folder they name,
