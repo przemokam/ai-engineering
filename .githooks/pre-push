@@ -2,7 +2,9 @@
 # Git pre-push hook (enabled by `npm install` / `npm ci`, see package.json
 # "prepare"). Runs for every tool and every person, not only Claude Code.
 #
-# 1. Refuses a push to main: work reaches main through a pull request.
+# 1. Refuses a push to main: work reaches main through a pull request. Only the
+#    first push, to a repository that has no main yet, goes through: without a
+#    main there is nothing to open a pull request against.
 # 2. Runs `npm run verify` on the commit being pushed and refuses on failure,
 #    when that commit is the clean checkout (HEAD, nothing uncommitted or
 #    untracked). Otherwise the local tree is not that commit, so it prints
@@ -17,7 +19,11 @@ refuse_main=0
 pushed_shas=""
 while read -r local_ref local_sha remote_ref remote_sha; do
   case "$remote_ref" in
-    refs/heads/main) refuse_main=1 ;;
+    refs/heads/main)
+      case "$remote_sha" in
+        0000000000000000000000000000000000000000) ;;
+        *) refuse_main=1 ;;
+      esac ;;
   esac
   case "$local_sha" in
     0000000000000000000000000000000000000000) ;;

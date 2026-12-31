@@ -17,7 +17,7 @@ The skills below are copied unchanged from [mattpocock/skills](https://github.co
 
 To update one, copy the folder again from a newer commit and change the commit above. Local changes belong in this repository's own rules or skills, not in these copies, so an update never overwrites them.
 
-One exception: `diagnosing-bugs` is copied without upstream's
+Two exceptions. The architecture report runs Mermaid in `strict` mode (see below). And `diagnosing-bugs` is copied without upstream's
 `scripts/hitl-loop.template.sh`, and two lines of its `SKILL.md` (step 10 and the
 "Agent-runnable" criterion) say to guide the person step by step in the chat
 instead. That script had the person paste answers into their own terminal, and
@@ -51,13 +51,13 @@ use `/original-web-design` when nothing may leave the machine.
 
 `improve-codebase-architecture` writes its report as an HTML file in the temp
 folder and opens it in the browser. The page loads Tailwind from
-`cdn.tailwindcss.com` and Mermaid 11 from `cdn.jsdelivr.net` (Mermaid in `loose`
-mode), and it holds your project's file names and architecture notes. Whoever
-controls either CDN could read that page, and so could hostile text in your own
-repository, such as a file name or a note the agent writes into the page without
-escaping it (Mermaid's loose mode also renders HTML inside diagrams). It holds
-no secrets unless you put them there; use the skill knowingly. The copy stays
-unchanged, as above.
+`cdn.tailwindcss.com` and Mermaid 11 from `cdn.jsdelivr.net`, and it holds your
+project's file names and architecture notes. Whoever controls either CDN could read
+that page, and so could hostile text in your own repository, such as a file name or a
+note the agent writes into the page without escaping it. It holds no secrets unless
+you put them there; use the skill knowingly. One word differs from upstream: Mermaid
+runs in `strict` mode instead of `loose`, so a diagram renders no HTML and no clicks.
+Re-apply this after an update.
 
 ## License of the mattpocock/skills copies
 

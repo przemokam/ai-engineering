@@ -146,7 +146,7 @@ const wikilinks = []
 const linksOf = new Map()
 for (const [note, text] of textOf) {
   // Links inside code are examples, not links.
-  const prose = text.replace(/^(`{3,}|~{3,})[^\n]*\n[\s\S]*?^\1[ \t]*$/gm, '').replace(/`[^`\n]*`/g, '')
+  const prose = text.replace(/^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*$/gm, '').replace(/`[^`\n]*`/g, '')
   const targets = new Set()
   linksOf.set(note, targets)
   const follow = (target, anchor, written) => {

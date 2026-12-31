@@ -55,6 +55,9 @@ git merge-base --is-ancestor "$base_sha" "$head_sha" || { echo "BLOCKED: $base_r
 common_dir=$(git rev-parse --path-format=absolute --git-common-dir)
 evidence="$common_dir/review-evidence/$head_sha"
 mkdir -p "$evidence"
+# A new review replaces the old one from its start, so a pass that breaks off
+# halfway never leaves an earlier SHIP standing.
+rm -f "$evidence/manifest.json"
 
 # The gate runs first, on this exact commit. "I ran the tests" is not evidence;
 # a recorded exit code is.

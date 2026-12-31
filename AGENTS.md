@@ -15,8 +15,8 @@ Run `/start`. It loads the project context: what this is, what state it is in, a
 what was last worked on. If you have not run it, you do not have enough context to
 act, no matter how obvious the request looks. The one exception is a person's
 first session with this template: when they ask for `/onboarding`, run that
-instead; it checks the tools first and runs `/start` as soon as node, npm,
-git and jq work. A second brain (`/knowledge-base`) and a process map (`/process-map`) live outside this
+instead; it checks the tools first and runs `/start` as soon as node, npm
+and git work. A second brain (`/knowledge-base`) and a process map (`/process-map`) live outside this
 repository and need no `/start` either.
 
 **A skill is a file.** When a skill named here or by the person (`/name`, in Codex
@@ -89,7 +89,8 @@ write a new one that supersedes it. Never silently re-decide.
 
 **Interview before a larger change.** `/grill-me` turns a vague request into a
 brief; `/grill-with-docs` does the same and records decisions (ADRs) and terms
-(`GLOSSARY.md`) as they settle. For the shape of a new module, `/codebase-design`
+(`GLOSSARY.md`) as they settle. Both ask one question per message, whatever the copied
+`grilling` skill says, and a plain "grill me" means `/grill-me`. For the shape of a new module, `/codebase-design`
 gives the vocabulary; `/improve-codebase-architecture` looks for modules worth
 deepening in code that already exists.
 
@@ -102,9 +103,9 @@ regression test wherever a test can reach the bug (when none can, it says so).
 
 ## 3. How work ships
 
-- Work on a short-lived branch. Never commit straight to the main branch. For
-  Claude Code a hook refuses it (`.claude/hooks/no-main-commit.sh` - only exit 2
-  blocks); for every tool and person, `.githooks/pre-push` refuses a push to main.
+- Work on a short-lived branch. Never commit straight to the main branch: for every
+  tool and person `.githooks/pre-commit` refuses the commit and `.githooks/pre-push`
+  the push.
 - Run the full check before every commit: `npm run verify`. All of it green, no
   exceptions, and never remove or weaken a check to make it pass. `.githooks/pre-push` runs
   it again and refuses to push a red commit when that commit is your clean

@@ -35,7 +35,7 @@ const BASE = {
   'index.md':
     START +
     '* [Offer](<areas/our offer (2026).md>) - D\n* [Again](areas/our%20offer%20(2026).md#price-list)\n* [Areas](areas/index.md)\n' +
-    '* [Decisions](/decisions/index.md)\n* [Log](log.md)\n* [Web](https://example.com) `[not](a-link.md)`\n\n```\n[nor](this.md)\n```\n',
+    '* [Decisions](/decisions/index.md)\n* [Log](log.md)\n* [Web](https://example.com) `[not](a-link.md)`\n\n```\n[nor](this.md)\n```\n\n1. Step\n\n   ```\n   [nor](this-one.md)\n   ```\n',
   'log.md': LOG,
   'AGENTS.md': 'rules',
   'areas/index.md': '* [Offer](our%20offer%20(2026).md) - D\n',

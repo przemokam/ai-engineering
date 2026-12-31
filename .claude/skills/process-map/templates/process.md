@@ -26,8 +26,8 @@ flowchart TD
   classDef open stroke:#c00,stroke-width:2px,stroke-dasharray:4
 ```
 
-Box: who does what. Diamond: a choice. Thick arrow: the work changes hands. Dotted arrow: it waits or
-goes back. Red: an open question.
+Box: who does what. Diamond: a choice. Thick arrow: the work changes hands. Dotted arrow: it waits,
+goes back or leads to an open question. Red: an open question.
 
 | Step | Who | What they do | With what | Takes | Waits before it |
 | --- | --- | --- | --- | --- | --- |

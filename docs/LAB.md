@@ -61,8 +61,8 @@ cd domain-check
 ```
 
 Open the folder in your agent. First time with this template? Type `/onboarding`:
-it walks you through the setup and runs `/start` for you as soon as node, npm,
-git and jq work. Otherwise type `/start` - nothing else yet. Either way,
+it walks you through the setup and runs `/start` for you as soon as node, npm
+and git work. Otherwise type `/start` - nothing else yet. Either way,
 `/start` reads `AGENTS.md`, runs `npm run verify` green on a template with no
 application in it, and reports back what it found - a tool describing its own
 starting state instead of assuming one.

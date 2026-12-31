@@ -93,7 +93,7 @@ describe('.githooks/pre-push', SPAWN_TIMEOUT, () => {
     let stderr = ''
     try {
       execFileSync(SH, [PRE_PUSH, 'origin', 'url'], {
-        input: `refs/heads/feature ${sha} refs/heads/main ${'0'.repeat(40)}\n`,
+        input: `refs/heads/feature ${sha} refs/heads/main ${'b'.repeat(40)}\n`,
         stdio: 'pipe',
       })
     } catch (err) {
@@ -102,5 +102,15 @@ describe('.githooks/pre-push', SPAWN_TIMEOUT, () => {
     }
     expect(status).toBe(1)
     expect(stderr).toContain('pull request')
+  })
+
+  it('lets the first push of main into an empty repository through', () => {
+    const run = spawnSync(SH, [PRE_PUSH, 'origin', 'url'], {
+      env: ENV,
+      input: `refs/heads/main ${'a'.repeat(40)} refs/heads/main ${'0'.repeat(40)}\n`,
+      encoding: 'utf8',
+    })
+    expect(run.stderr).not.toContain('BLOCKED')
+    expect(run.status).toBe(0)
   })
 })

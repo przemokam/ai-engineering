@@ -206,7 +206,7 @@ Every tracked file, and why it is there:
 │   ├── review-calibration.md          - what a review finding is worth, and how to decline one
 │   └── what-checks-prove.md           - what a green check does and does not tell you
 ├── .claude/
-│   ├── settings.json                  - hook wiring (session reminder, commit guard, critical-thinking reminder), force-push denied
+│   ├── settings.json                  - hook wiring (session reminder, critical-thinking reminder, subagent rules), force-push denied
 │   ├── agents/                        - the team of subagents
 │   │   ├── reviewer.md                - review pass 1 of 2: attacks the logic
 │   │   ├── security-reviewer.md       - review pass 2 of 2: security holes only
@@ -214,7 +214,6 @@ Every tracked file, and why it is there:
 │   │   ├── researcher.md              - checks facts against live sources before they get written
 │   │   └── ux-reviewer.md             - walks a UI change as a first-time user
 │   ├── hooks/
-│   │   ├── no-main-commit.sh          - blocks a commit on the main branch (Claude Code only)
 │   │   ├── subagent-rules.sh          - gives every subagent the rules that must hold (Claude Code)
 │   │   └── critical-thinking-reminder.sh - a short reminder on every message (Claude Code and Codex)
 │   └── skills/                        - named routines you trigger by typing their name
@@ -239,7 +238,7 @@ Every tracked file, and why it is there:
 ├── .agents                            - a symlink to .claude, so Codex lists the same skills (on Windows it can arrive as a text file; the skills then still work by name)
 ├── .codex/hooks.json                  - the same critical-thinking reminder for Codex (trust it once with /hooks)
 ├── .githooks/                         - git hooks for every tool and person, enabled by npm ci in a git checkout
-│   ├── pre-commit                     - scans staged changes for secrets (when gitleaks is installed)
+│   ├── pre-commit                     - refuses a commit on main; scans staged changes for secrets (when gitleaks is installed)
 │   └── pre-push                       - refuses a push to main or a red clean checkout; warns when unreviewed
 ├── scripts/
 │   ├── review.sh                      - runs both review passes on the other tool, records the verdicts
@@ -282,8 +281,7 @@ Three words worth defining once:
 ## Requirements
 
 - **Git, Node.js 22.12 or newer, and jq.** Git keeps the history; Node.js runs the
-  app and its checks (`.nvmrc`); jq is used by the commit hook (and so by its
-  tests in `npm run verify`) and by the review script.
+  app and its checks (`.nvmrc`); jq is used by the review script.
 - An AI coding agent: [Claude Code](https://code.claude.com), Codex CLI, or
   similar. The template is written for any of them. Having BOTH Claude Code and
   Codex makes the review independent (one writes, the other reviews); with one
@@ -316,8 +314,10 @@ folders.
 
 ### macOS
 
-`brew install node jq gitleaks` (git comes with the Xcode command line tools), and
-Claude Code from its [setup page](https://code.claude.com/docs/en/setup). With
+The tools come from [Homebrew](https://brew.sh). If `brew --version` answers "command not
+found", install it first with the command on that page, in your own terminal, because it asks
+for your Mac password. Then: `brew install node jq gitleaks` (git comes with the Xcode
+command line tools), and Claude Code from its [setup page](https://code.claude.com/docs/en/setup). With
 `nvm`, run `nvm use` in this folder and it picks the version from `.nvmrc`.
 
 ## How to use it, step by step
@@ -405,8 +405,8 @@ Honesty about which rules have teeth:
 
 | Rule | What actually holds it | Honest label |
 | --- | --- | --- |
-| No commit on `main` | `.claude/hooks/no-main-commit.sh` exits 2 | **Blocks, in Claude Code only.** Codex, Cursor and a human terminal never run it. It fails open on any parse error, by design. |
-| No push to `main` | `.githooks/pre-push` | **Blocks, for every tool**, once `npm ci` has enabled the hooks (in a git checkout; a ZIP download has no git and no hooks). `git push --no-verify` skips it. |
+| No commit on `main` | `.githooks/pre-commit` | **Blocks, for every tool**, once `npm ci` has enabled the hooks (in a git checkout; a ZIP download has no git and no hooks). A merge into `main` goes through. `git commit --no-verify` skips it. |
+| No push to `main` | `.githooks/pre-push` | **Blocks, for every tool**, under the same condition. The first push into an empty repository goes through. `git push --no-verify` skips it. |
 | `npm run verify` green before a push | `.githooks/pre-push` | **Blocks** a red commit when it is your clean checkout. A local project never pushes, so there the agent runs `npm run verify` before each commit instead. When the pushed commit is another branch or the tree has uncommitted or untracked files, it prints NOT VERIFIED and lets the push through; CI runs the same check on the pull request. Same `--no-verify` caveat. |
 | No secret in a commit | `.githooks/pre-commit` (gitleaks) and the CI `secrets` job | **Blocks locally only when gitleaks is installed**; otherwise it warns, and `git commit --no-verify` skips it. CI scans the whole history on every pull request - but a secret that reached GitHub is already exposed and must be replaced. |
 | Two review passes before merge | `scripts/review.sh` records verdicts; `.githooks/pre-push` checks them | **Warns only.** It never blocks. Merging unreviewed work is a choice you make, not something the tooling prevents. |

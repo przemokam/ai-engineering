@@ -110,7 +110,7 @@ The shapes are in [templates/process.md](templates/process.md) and always mean t
 | `[/"..."/]` slanted | a document or data that goes in or out |
 | `["? ..."]:::open` red, dashed | nobody knows, or two people disagree |
 | `==>` thick arrow | the work changes hands |
-| `-.->` dotted arrow | it goes back, or it waits |
+| `-.->` dotted arrow | it goes back, it waits, or it leads to an open question |
 
 - Every label stands in double quotes; a double quote inside a label is left out. Step names start with a
   number, the same as in the table, so that "step 4" means one thing.

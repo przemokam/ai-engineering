@@ -133,7 +133,10 @@ chat: to log in, and on Windows to install what is missing.
    `uname -s` (on Windows it starts with `MINGW` or `MSYS`) and
    `echo "$BASH_VERSION"`. If you have no Bash tool on Windows, Git for Windows is
    missing or not found: the person installs it (README, "Windows") or sets
-   `CLAUDE_CODE_GIT_BASH_PATH` to its `bash.exe`, then restarts Claude Code. Stop
+   `CLAUDE_CODE_GIT_BASH_PATH` to its `bash.exe`, then restarts Claude Code.
+   In Codex on Windows, where commands run in PowerShell, start Git's own shell by
+   its full path: `git --exec-path` prints `<git>/mingw64/libexec/git-core`, and the
+   shell is `<git>/bin/bash.exe` (`& '<git>\bin\bash.exe' -c '<command>'`). Stop
    here until the shell works.
 2. **You check the tools** and report a table (tool, why it is needed, version or
    "missing"): node (22.12 or newer, `.nvmrc`), npm, git, jq, claude, codex,
@@ -141,16 +144,16 @@ chat: to log in, and on Windows to install what is missing.
    `git config --get core.autocrlf`; `.gitattributes` keeps every file LF
    whatever it says.
    - **macOS**: you install what is missing with `brew` once they say yes,
-     naming what you are about to install and from where.
+     naming what you are about to install and from where. Without `brew` they
+     install it first, in their own terminal (README "macOS").
    - **Windows**: they install what is missing themselves, in PowerShell, with
      the `winget` lines from README "Windows": an installer may ask for
      administrator approval, which only they can give. A running agent does not
      see newly installed tools, so afterwards they exit it, open a new
      PowerShell, `cd` into this folder, start the agent again, run `/onboarding`
      and name Station 2.
-3. **You run `/start`** as soon as node, npm, git and jq work (`npm run verify`
-   tests the commit hook, which needs jq); the other tools are not needed for
-   it. It runs `npm ci` (the toolchain, and the git hooks in `.githooks/`
+3. **You run `/start`** as soon as node, npm and git work; the other tools are not
+   needed for it. It runs `npm ci` (the toolchain, and the git hooks in `.githooks/`
    switched on), then `npm run verify`, and reports what it found. Explain the
    point: `/start` is how every session begins, and `/save` is how it ends.
 4. **The browser for the tests**: `npx playwright install chromium`, then
@@ -209,11 +212,11 @@ agent does" and "you see or decide":
 
 1. Idea: they describe the goal; the agent interviews them (`/grill-me`) and writes
    a short plan.
-2. Branch: the agent works on a short-lived branch, never on `main` (a Claude Code
-   hook refuses a commit there; the push hook refuses a push there for every tool).
+2. Branch: the agent works on a short-lived branch, never on `main` (the git
+   hooks refuse a commit and a push there, for every tool).
 3. Build: the agent changes the code and runs `npm run verify` (typecheck, lint,
    tests, build); they see a short report, not the raw output.
-4. Commit: the commit hook scans the change for secrets when gitleaks is installed.
+4. Commit: the same hook scans the change for secrets when gitleaks is installed.
 5. Review: `/cross-review` runs two passes on the committed branch - logic on the tool
    that did not write the change, security on Codex (on Claude when Codex wrote
    it); NO-SHIP findings are fixed and the review runs again. They see each
