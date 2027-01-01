@@ -13,7 +13,7 @@ It is not only for software:
 | Learn how this works | `/onboarding` |
 | Build an app | `/grill-me`, then `/cross-review` before each merge |
 | Research a question and decide | `/research` |
-| Make a web page, or improve how one looks | `/original-web-design`; `/superdesign` for drafts on a canvas |
+| Make a web page, or improve how one looks | `/original-web-design` |
 | Get a second brain in Obsidian for a company or for yourself, or have the one you own checked | `/knowledge-base` |
 | Draw how work flows in a company, find where it gets stuck and what to automate | `/process-map` |
 | Make a text sound like a person wrote it | `/humanizer` |
@@ -225,7 +225,6 @@ Every tracked file, and why it is there:
 │       ├── research/SKILL.md          - /research: compare options with dated sources, end in one recommendation
 │       ├── knowledge-base/            - /knowledge-base: an interview, then an Obsidian second brain; or the audit of an existing one; with a checker
 │       ├── process-map/               - /process-map: an interview about one process, then a diagram, the open questions and proposals
-│       ├── superdesign/               - design drafts on superdesign.dev (outside service, needs an account there)
 │       ├── original-web-design/       - design from the subject, not from a default look; readability measured
 │       ├── humanizer/                 - /humanizer: rewrite text that sounds like a machine wrote it
 │       ├── skill-shaper/              - make a new skill, or fix one that fires on the wrong request

@@ -38,7 +38,9 @@ Every line of code passes both, in this order, before anything else applies.
 **Gate 1: LESS IS MORE.** You may not write a single unnecessary character. Before
 adding anything, answer: which real behaviour breaks without it, is the scenario
 observed or invented, and does a mechanism already exist. Never build a defence for
-an invented scenario - report it in one sentence instead. Detail: `rules/less-is-more.md`.
+an invented scenario - report it in one sentence instead. A hole that a stranger can
+reach today is not invented, also when nobody has used it yet: close it. Detail:
+`rules/less-is-more.md`.
 
 **Gate 2: FACTS ONLY.** Never guess. You may not state a cause or a mechanism you
 have not read - in this code, in the dependency's source, in the vendor's docs, in a
@@ -77,9 +79,7 @@ sources and ends in one recommendation.
 **Not every job is code.** `/knowledge-base` interviews the person and builds an Obsidian
 second brain for a company or for themselves, or audits the one they have. `/process-map`
 interviews them about how work flows in a company, draws it and proposes what to change. `/original-web-design` is the method for anything
-people look at and comes before the first line of markup; `/superdesign` draws drafts on
-an outside service, so ask before you send it anything, and leave out its optional
-`--user-request`: pasted text inside a shell command can run as a command. The gates in section 1, the
+people look at and comes before the first line of markup. The gates in section 1, the
 sources, the decisions and the lessons hold for all of it; `npm run verify` and
 `/cross-review` are for changes to a repository.
 

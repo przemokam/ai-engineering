@@ -32,20 +32,9 @@ update.
 | --- | --- | --- |
 | `humanizer` | [blader/humanizer](https://github.com/blader/humanizer) at commit `225a6f39ac85f76ee48dbad772ea4abe4ed6c9d8` | MIT, `humanizer/LICENSE` |
 | `skill-shaper` | [overment/skills](https://github.com/overment/skills), `skills/skill-shaper/`, at commit `2f86972fdd6a74121534845d9b48c6b0b2be8179` | MIT, `skill-shaper/LICENSE` |
-| `superdesign` | [superdesigndev/superdesign-skill](https://github.com/superdesigndev/superdesign-skill), `skills/superdesign/`, at commit `f9f05cd988c247dce6c072eaf9ac6b162f2ffc4b` | MIT, `superdesign/LICENSE` |
 
-All three are copied unchanged, the license file next to each. The rule above holds for them
+Both are copied unchanged, the license file next to each. The rule above holds for them
 too: update by copying again, never by editing the copy.
-
-## Know before you use: superdesign is an outside service
-
-The skill runs the newest `@superdesign/cli` from npm each time (`npx --yes
-...@latest`), needs a login at superdesign.dev, and sends the files and images it works
-with there; an uploaded image gets a public address. Its pin covers the instructions
-here, not that program. The copy tells the agent to put the person's own words into a shell
-command (`--user-request "..."`). The shell runs a `$(...)` inside such text, for example in a
-pasted brief, and the option is optional: leave it out, and put titles and prompts in single quotes (`AGENTS.md` sections 2 and 6). Ask before sending a client's files or anything not public, and
-use `/original-web-design` when nothing may leave the machine.
 
 ## Know before you use: the architecture report loads remote scripts
 

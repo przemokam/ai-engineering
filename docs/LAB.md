@@ -118,9 +118,8 @@ preview address."
 
 Watch the road, in order:
 
-1. The commit lands on a **branch** - in Claude Code a commit on `main` is
-   refused by the template's hook, which you may even see happen; with any tool,
-   a push to `main` is refused by `.githooks/pre-push`.
+1. The commit lands on a **branch** - a commit on `main` and a push to it are
+   refused by the template's git hooks, which you may even see happen.
 2. The **push** makes Vercel build a **preview**: a shareable address just for
    this branch. Open it - the new title is live.
 3. The **pull request** makes CI run `npm run verify` on GitHub's machines -
@@ -346,10 +345,19 @@ from a server, where no browser cross-origin rule applies, and hands back just
 the headers that matter as plain JSON. The page then calls this function -
 `/api/headers?domain=...` - instead of calling the target site directly.
 
+One thing belongs in this function from its first version, because its address is
+public and a stranger chooses what it fetches (the name for this is SSRF). **Ask for
+it in the same request:** "Accept only a plain domain name and fetch only
+`https://` on the standard port. Resolve the name first and refuse every address that
+is not public (private, loopback, link-local). Connect to the address you checked,
+check every redirect the same way, stop after five seconds, return only the headers.
+Add a test that `localhost`, `127.0.0.1` and `169.254.169.254` are refused."
+
 **Done looks like:** you can state, unprompted, why DNS worked from the browser
 and headers did not. The network tab shows the page calling your own `/api/...`
-endpoint. The stage ends the standing way: commit, push - the preview returns
-real header results (serverless functions run on the preview too).
+endpoint, and `/api/headers?domain=localhost` is refused. The stage ends the standing
+way: commit, push - the preview returns real header results (serverless functions run
+on the preview too).
 
 **If it drags:** get the function working from the command line first (call it
 directly, read the raw JSON back) before wiring the page to it - that separates
@@ -441,15 +449,16 @@ say about your own?
 address, add whichever headers are missing (they ride the same road: branch,
 push, review, merge), and then explain - in words, not necessarily in code, if
 time is short - what stops a stranger from using the public `/api/...` endpoint
-as a free way to probe arbitrary domains at volume. Two guards fit in one
+as a free way to probe public domains at volume (internal addresses are refused since
+stage 4). Two guards fit in one
 sentence each: a minimal rate limit on the endpoint, and an allowlist of caller
 IP addresses checked inside the function itself (read the `x-forwarded-for`
 header - the hosting platform sets it, so it cannot be faked; to learn your own
 address, ask the function to echo what it sees).
 
 **Done looks like:** the app's own deployed headers pass its own check, and you
-can explain both guards - the rate limit and the in-function IP allowlist - even
-if the code for them was not written today.
+can explain both guards - the rate limit and the in-function IP allowlist. Before you
+give the address to other people, one of them is in the code.
 
 **If it drags:** do the self-check and the header fixes live, and leave the
 guards as a spoken explanation and a follow-up task rather than code - a clear

@@ -19,7 +19,8 @@ write it.
    and the user. "A reviewer cannot see the reports assigned to them" passes. "An
    administrator might one day want to bulk-reassign reports" fails.
 2. **Is the scenario observed or invented?** Observed means someone reported it, a
-   log line shows it, a row in the database proves it, or a test fails. Invented
+   log line shows it, a row in the database proves it, a test fails, or you can show
+   the way in: a stranger reaches it with an ordinary request (`rules/review-calibration.md`). Invented
    means you thought of it while reading the code. **You may not build defences for
    invented scenarios.** Report them instead.
 3. **Does a mechanism for this already exist?** Reuse beats extend, extend beats add.

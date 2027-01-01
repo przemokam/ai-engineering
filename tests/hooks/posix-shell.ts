@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 
-export function posixShell(name: 'bash' | 'sh'): string {
+export function posixShell(name: 'sh'): string {
   if (process.platform !== 'win32') return name
   const gitCore = execFileSync('git', ['--exec-path'], { encoding: 'utf8' }).trim()
   const launcher = join(gitCore, '..', '..', '..', 'bin', `${name}.exe`)
