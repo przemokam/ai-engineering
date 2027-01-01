@@ -1,0 +1,32 @@
+#!/bin/sh
+# Git pre-commit hook (enabled by `npm install` / `npm ci`, see package.json
+# "prepare"). Runs for every tool and every person, not only Claude Code.
+#
+# 1. Refuses a commit on main: work happens on a branch (AGENTS.md section 3).
+#    The very first commit of a repository and the commit that concludes a merge
+#    go through. A clean merge into main never gets here: git runs another hook
+#    for it (pre-merge-commit).
+#
+# 2. Scans the staged changes for secrets with gitleaks. When gitleaks is not
+# installed it WARNS and lets the commit through, so a newcomer is never stuck
+# before their first commit; the CI secret scan still runs on every pull
+# request. Install it once (Windows: winget install --id Gitleaks.Gitleaks -e;
+# macOS: brew install gitleaks) to catch a key before it
+# leaves your machine - after a push it is burned and must be replaced.
+
+if [ "$(git symbolic-ref --quiet --short HEAD)" = main ] \
+  && git rev-parse --verify --quiet HEAD >/dev/null \
+  && ! git rev-parse --verify --quiet MERGE_HEAD >/dev/null; then
+  echo "BLOCKED: you are on main, and work belongs on a branch (AGENTS.md section 3). Run: git switch -c <branch-name>, then commit again." >&2
+  exit 1
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact --no-banner || {
+    echo "BLOCKED: gitleaks found a possible secret in the staged changes (see above)." >&2
+    echo "Remove it, keep it in .env (ignored), and if it was real, replace it." >&2
+    exit 1
+  }
+else
+  echo "warning: gitleaks is not installed, so this commit was not scanned for secrets locally (CI still scans). Install: winget install --id Gitleaks.Gitleaks -e (Windows) or brew install gitleaks (macOS)" >&2
+fi

@@ -1,1 +1,422 @@
-# ai-engineering
+# AI Engineering
+
+A template for a **way of working with an AI coding agent**. It is not an
+application - there is no product code here yet, and that is the point. What is
+checked in is everything that stays true no matter what you build: the rules the
+agent reads, the review agents that check its work, the commands that verify every
+change, and the automation that runs those commands for you.
+
+It is not only for software:
+
+| You want to | Start with |
+| --- | --- |
+| Learn how this works | `/onboarding` |
+| Build an app | `/grill-me`, then `/cross-review` before each merge |
+| Research a question and decide | `/research` |
+| Make a web page, or improve how one looks | `/original-web-design` |
+| Get a second brain in Obsidian for a company or for yourself, or have the one you own checked | `/knowledge-base` |
+| Draw how work flows in a company, find where it gets stuck and what to automate | `/process-map` |
+| Make a text sound like a person wrote it | `/humanizer` |
+| Turn something you do often into a skill | `/skill-shaper` |
+
+You bring the idea. The agent asks you questions about it, writes a short plan,
+and builds it inside this structure, one verified step at a time.
+
+**The shortest way to start:** open Claude Code or Codex on your computer, in the folder
+where you keep your projects, and write:
+
+> Install https://github.com/przemokam/ai-engineering and start its onboarding with me.
+
+Add what you want if you already know it, for example "I want a second brain for my
+company", "check the Obsidian vault I have" or "map how we handle orders". The agent does
+the rest and asks you when it needs you.
+
+## Contents
+
+- [The onboarding](#the-onboarding)
+- [A knowledge base for a company or for yourself](#a-knowledge-base-for-a-company-or-for-yourself)
+- [The knowledge map](#the-knowledge-map)
+- [A map of how work flows](#a-map-of-how-work-flows)
+- [For an agent that was given only this address](#for-an-agent-that-was-given-only-this-address)
+- [What is inside](#what-is-inside), [requirements](#requirements), [step by step](#how-to-use-it-step-by-step)
+- [The two review passes](#the-two-review-passes) and [what is enforced](#what-is-enforced-and-what-is-convention)
+
+You talk to the agent in your own language. In Claude Code a skill starts with `/`, in Codex with
+`$`: `/onboarding` and `$onboarding` are the same thing. You can also just say what you want.
+
+## The onboarding
+
+**What it is for:** the agent learns what you want, and you learn how to work with it. You type no
+commands; the agent runs them and says what each one is for.
+
+1. Open Claude Code or Codex on your computer and send the sentence above. Next time, open it
+   inside the `ai-engineering` folder and type `/onboarding`.
+2. The agent asks what you want to do first. That decides the rest:
+
+   | You say | What happens |
+   | --- | --- |
+   | "I want a knowledge base" | It checks two tools (Git and Node.js) and starts the interview |
+   | "Map how we handle orders" | It checks the same two tools and asks about the last order |
+   | "I want to build an app" | The whole tour: tools and logins, how a change travels, reviews, security |
+   | "Research" or "a web page" | The part of the tour that these need |
+
+3. It goes one step at a time and waits for you. "Skip", "I do not know" and "explain that again" are
+   good answers.
+4. Stop whenever you like. Type `/onboarding` again and say where you want to go on.
+
+**Never paste a password or a key into the chat.** You type those into the program's own login window.
+
+## A knowledge base for a company or for yourself
+
+**What you get:** a folder of notes that link to each other, on your own computer. You read it in
+[Obsidian](https://obsidian.md); the agent reads it before it answers or proposes something. It says
+what is true now, what used to be true, and why it changed.
+
+**Start a new one:**
+
+> I want a knowledge base for my company. Interview me first.
+
+1. **Interview.** Ten short questions, eleven for a company, one at a time: who will read it, where it
+   will live, what must stay out, which three questions it has to answer. Every answer is saved, so
+   a broken-off interview goes on later.
+2. **Proposal.** The agent looks at the one source you chose and shows which areas and first notes it
+   suggests, and where your documents contradict each other. Nothing is built before your yes.
+3. **Build and check.** It writes the first notes, a script checks links and dates, and a second agent
+   tries to answer your three questions from the notes alone.
+4. **Open it.** In Obsidian choose "Open folder as vault" and pick the folder.
+
+Your original documents are never moved, changed or deleted.
+
+**Every day after that** open your agent in the folder of the knowledge base, not here. Three sentences
+keep it alive:
+
+| You say | What the agent does |
+| --- | --- |
+| "Put this in: ..." | Finds the note that owns the topic and updates it, its index and the log |
+| "We decided that ... because ..." | Writes a decision; the old one stays, marked as replaced, with a link to the new one |
+| "What do we know about ...?" | Answers from the notes, names the note, and says so when it is not there |
+
+Once a month say "tidy the knowledge base".
+
+**You already have notes in Obsidian?** Open the agent in this template and say:
+
+> I already have a vault in Documents/my-notes. Check it and tell me what to improve.
+
+The check only reads. It says how many notes it read, then gives a short list: broken links, copies,
+contradictions, decisions without a reason. Repairs come after your yes, and in a copy.
+
+## The knowledge map
+
+The map is how you and the agent find your way in the base. It has three levels, and the agent keeps
+all three current:
+
+```text
+index.md                     the start page: your questions, the areas, open questions
+  areas/sales/index.md       the list of the notes in one area, one line each
+    areas/sales/prices.md    one note, one topic, with links to related notes
+```
+
+**To make it yours:**
+
+1. **Name your questions.** "These three questions should be on the start page: ..." The first notes
+   are written to answer them.
+2. **Name the areas in your own words**, the way people in the company say them: sales, workshop,
+   money. Start with two or three; a new one comes with its first note.
+3. **Ask for the connections:** "Which notes belong together and are not linked?" A link says why it
+   is worth following.
+4. **Look at it.** In Obsidian press `Cmd+P` or `Ctrl+P` and choose "Graph view: Open graph view". Each
+   dot is a note, each line a link. A dot on its own is a note nobody will find: ask the agent where
+   it belongs.
+5. **Ask for the gaps:** "What should somebody new know that is not in here?"
+
+## A map of how work flows
+
+`/process-map` draws one process of your company: who does what, what happens next, where it waits
+and where it gets stuck. You need no notation and no preparation.
+
+> Map how we handle an order, from the first call to the payment. Put it into my knowledge base in
+> Documents/company-knowledge.
+
+1. **One process.** You settle when it starts and when it ends. If you do not know which one to take,
+   the agent lists your main processes with you and suggests the first.
+2. **The last real case.** "Take the last order. What was the first thing that happened?" It asks one
+   question at a time and shows the map each time it changes.
+3. **What was not said:** exceptions, waiting, handovers, what only one person knows. What nobody can
+   answer stays in the map as a red question.
+4. **You confirm it**, best together with a person who does the work every day.
+5. **Proposals, only after that:** what to leave out, simplify, automate, or let AI prepare, each tied
+   to a step. You choose.
+
+The result is one note: a diagram, a table of steps, the open questions and the proposals. It looks
+like this:
+
+```mermaid
+flowchart TD
+  A(["Customer asks for an offer"]) ==> B["1. Office: writes down what is needed"]
+  B --> C{"2. Do we have the price?"}
+  C -- "yes" --> D["3. Office: sends the offer"]
+  C == "no" ==> E["4. Owner: sets the price"]
+  E ==> D
+  D --> G(["Customer has the offer"])
+  E -.-> H["? Who sets it when the owner is away"]:::open
+  classDef open stroke:#c00,stroke-width:2px,stroke-dasharray:4
+```
+
+It works without a knowledge base too: name any folder for the note.
+
+## For an agent that was given only this address
+
+The person may be new to all of this. Talk in their language, run the commands yourself,
+and say what each one is for.
+
+1. **You need their computer.** In a cloud or web session a clone lands on somebody else's
+   machine. Say so, and ask them to open you on their own computer.
+2. **Git:** `git --version`. Missing on Windows: `winget install --id Git.Git -e --source winget`,
+   then they close the terminal and start you again. Missing on macOS: `xcode-select --install`.
+3. **Say where it will go and wait for a yes:** a new folder in the one you are working in, or
+   another place they name, outside OneDrive and iCloud. Then:
+   `git clone https://github.com/przemokam/ai-engineering.git`
+4. **Go on in this same conversation.** Read `AGENTS.md` in the new folder, then
+   `.claude/skills/onboarding/SKILL.md`, and follow it. A skill is a file: you can follow it
+   whether or not your tool lists it. Paths in it start in the new folder.
+5. **Tell them how to come back:** open you inside that folder and type `/onboarding` in Claude
+   Code or `$onboarding` in Codex. The tool then asks whether they trust the folder. Explain
+   what that means here: this template brings hooks, small commands that run by themselves.
+   They are listed in `.claude/settings.json` and `.codex/hooks.json`; the decision is theirs.
+
+## What is inside
+
+Every tracked file, and why it is there:
+
+```text
+.
+├── AGENTS.md                          - the contract: rules an AI agent reads before doing anything
+├── CLAUDE.md                          - a stub that points Claude Code at AGENTS.md
+├── README.md                          - this file
+├── LICENSE                            - MIT
+├── rules/                             - the detail behind AGENTS.md, one topic per file
+│   ├── less-is-more.md                - gate 1: not a single unnecessary character
+│   ├── facts-only.md                  - gate 2: no claim without a citation
+│   ├── critical-thinking.md           - trust nothing until checked; the lenses every change is checked with
+│   ├── do-exactly-what-was-asked.md   - build what was asked; a doubt is a question, not an improvement
+│   ├── coding-standards.md            - shape of the code: one module, one job, one home per rule
+│   ├── secrets.md                     - nothing secret ever touches version control
+│   ├── documentation.md               - what gets written down, where, and how a lesson becomes a rule or a check
+│   ├── working-with-agents.md         - briefs, proof, how much freedom, handing over
+│   ├── review-calibration.md          - what a review finding is worth, and how to decline one
+│   └── what-checks-prove.md           - what a green check does and does not tell you
+├── .claude/
+│   ├── settings.json                  - hook wiring (session reminder, critical-thinking reminder, subagent rules), force-push denied
+│   ├── agents/                        - the team of subagents
+│   │   ├── reviewer.md                - review pass 1 of 2: attacks the logic
+│   │   ├── security-reviewer.md       - review pass 2 of 2: security holes only
+│   │   ├── critic.md                  - checks another agent's finished work against its brief
+│   │   ├── researcher.md              - checks facts against live sources before they get written
+│   │   └── ux-reviewer.md             - walks a UI change as a first-time user
+│   ├── hooks/
+│   │   ├── subagent-rules.sh          - gives every subagent the rules that must hold (Claude Code)
+│   │   └── critical-thinking-reminder.sh - a short reminder on every message (Claude Code and Codex)
+│   └── skills/                        - named routines you trigger by typing their name
+│       ├── onboarding/SKILL.md        - /onboarding: a guided first session for somebody new here
+│       ├── start/SKILL.md             - /start: load context before acting
+│       ├── grill-me/SKILL.md          - /grill-me: the agent interviews you before building
+│       ├── cross-review/SKILL.md      - /cross-review: the two review passes on the committed branch
+│       ├── save/SKILL.md              - /save: write down what happened for the next session
+│       ├── research/SKILL.md          - /research: compare options with dated sources, end in one recommendation
+│       ├── knowledge-base/            - /knowledge-base: an interview, then an Obsidian second brain; or the audit of an existing one; with a checker
+│       ├── process-map/               - /process-map: an interview about one process, then a diagram, the open questions and proposals
+│       ├── original-web-design/       - design from the subject, not from a default look; readability measured
+│       ├── humanizer/                 - /humanizer: rewrite text that sounds like a machine wrote it
+│       ├── skill-shaper/              - make a new skill, or fix one that fires on the wrong request
+│       ├── grill-with-docs/, grilling/ - interview that also records decisions and terms
+│       ├── codebase-design/           - vocabulary for designing deep modules
+│       ├── domain-modeling/           - glossary and decision records
+│       ├── improve-codebase-architecture/ - find modules worth deepening
+│       ├── diagnosing-bugs/           - a reproducible failing loop before any theory, then the fix, with a regression test where one can reach the bug
+│       └── THIRD_PARTY.md             - which skills come from other authors, from where, and under which license
+├── .agents                            - a symlink to .claude, so Codex lists the same skills (on Windows it can arrive as a text file; the skills then still work by name)
+├── .codex/hooks.json                  - the same critical-thinking reminder for Codex (trust it once with /hooks)
+├── .githooks/                         - git hooks for every tool and person, enabled by npm ci in a git checkout
+│   ├── pre-commit                     - refuses a commit on main; scans staged changes for secrets (when gitleaks is installed)
+│   └── pre-push                       - refuses a push to main or a red clean checkout; warns when unreviewed
+├── scripts/
+│   ├── review.sh                      - runs both review passes on the other tool, records the verdicts
+│   ├── check-reviews.sh               - does this commit carry two SHIP verdicts
+│   └── read-review-verdict.sh         - reads one verdict, strictly
+├── .github/
+│   ├── workflows/ci.yml               - CI: typecheck, lint, test, build, audit and a secret scan on every pull request, on Linux and on Windows
+│   └── pull_request_template.md       - what a pull request here must say
+├── docs/
+│   ├── DEPLOYMENT.md                  - for the agent: putting a project online, when the person wants it (any host)
+│   └── LAB.md                         - a worked example: one app built stage by stage, taken online with Vercel
+├── src/                               - the application (today: a one-page placeholder to delete)
+│   ├── main.tsx
+│   ├── ui/App.tsx
+│   └── styles.css
+├── tests/                             - one placeholder test per harness, named as something to delete
+│   ├── placeholder.test.ts            - unit (Vitest)
+│   ├── placeholder.browser.test.ts    - browser (Playwright)
+│   ├── knowledge-base.test.ts         - fixtures for the knowledge base checker; keep it
+│   └── hooks/                         - fixtures for the commit guard, the push hook, the verdict reader, the Codex reminder and the subagent rules; keep them
+├── index.html, vite.config.ts         - Vite app shell
+├── tsconfig*.json, eslint.config.js   - TypeScript strict + ESLint, zero warnings allowed
+├── playwright.config.ts               - browser test setup
+├── package.json, package-lock.json    - scripts and pinned dependencies
+├── .nvmrc                             - the Node version, picked up by nvm automatically
+├── .gitattributes                     - LF line endings on every machine, Windows included
+└── .gitignore                         - what never gets committed (.env files above all)
+```
+
+Three words worth defining once:
+
+- **Agent** - the AI tool doing the typing (Claude Code, Codex CLI, or similar).
+  You talk to it in plain language; it reads and writes the files above.
+- **Skill** - a routine in `.claude/skills/` you trigger by typing its name, like
+  `/start`. It is instructions in plain English for the agent, not a program.
+- **CI** (Continuous Integration) - a robot on GitHub that repeats the same checks
+  on every pull request, so nobody has to remember to run them by hand. It runs
+  only once the project is on GitHub; a local project has none.
+
+## Requirements
+
+- **Git, Node.js 22.12 or newer, and jq.** Git keeps the history; Node.js runs the
+  app and its checks (`.nvmrc`); jq is used by the review script.
+- An AI coding agent: [Claude Code](https://code.claude.com), Codex CLI, or
+  similar. The template is written for any of them. Having BOTH Claude Code and
+  Codex makes the review independent (one writes, the other reviews); with one
+  tool, both passes run on it and are recorded as `same-tool`.
+- Recommended: [gitleaks](https://github.com/gitleaks/gitleaks), so a secret is
+  caught on your machine before it leaves it. Without it the commit hook warns and
+  CI still scans.
+- Optional: a [GitHub](https://github.com) account, once you want the project on
+  GitHub (pull requests and CI). A local project needs none.
+
+### Windows
+
+Run these once in PowerShell. Windows may ask for administrator approval for
+Node.js; only you can give it. Skip what you already have (check with
+`git --version`, `node --version`, `jq --version`, `claude --version`).
+
+```powershell
+winget install --id Git.Git -e --source winget
+winget install --id OpenJS.NodeJS.LTS -e
+winget install --id jqlang.jq -e
+winget install --id Gitleaks.Gitleaks -e
+irm https://claude.ai/install.ps1 | iex
+```
+
+Then **close every terminal and open a new PowerShell**, so Windows finds the new
+tools. Git for Windows matters twice: Claude Code runs its commands and this
+template's hooks through its Git Bash. Use Node.js LTS from the installer above
+rather than a version manager. Keep projects outside OneDrive or other synced
+folders.
+
+### macOS
+
+The tools come from [Homebrew](https://brew.sh). If `brew --version` answers "command not
+found", install it first with the command on that page, in your own terminal, because it asks
+for your Mac password. Then: `brew install node jq gitleaks` (git comes with the Xcode
+command line tools), and Claude Code from its [setup page](https://code.claude.com/docs/en/setup). With
+`nvm`, run `nvm use` in this folder and it picks the version from `.nvmrc`.
+
+## How to use it, step by step
+
+The agent can do steps 1 to 3 for you, as described above. By hand:
+
+1. **Get a copy onto your machine** with git, one folder per project:
+   ```bash
+   git clone https://github.com/przemokam/ai-engineering.git my-project
+   ```
+   On Windows, run it in PowerShell after the setup above. Clone it, do not
+   download it as a ZIP: the way of working needs git.
+   That is all a local project needs. If you want the project on GitHub from
+   the start, press "Use this template" -> "Create a new repository" instead and
+   clone your new repository; later works too, the agent can connect it for you.
+2. **Open the folder in your AI coding agent.** The project's dependencies are
+   installed by the agent, not typed by you.
+3. **Type `/onboarding` the first time** (in Codex every skill starts with `$`: `$onboarding`) - the agent walks you through the setup
+   and the way of working, one step at a time. After that, **start every session
+   with `/start`.** It installs the dependencies (`npm ci`, which also switches on
+   the git hooks in `.githooks/`), reads `AGENTS.md`, checks that the project
+   still runs, and reports what it found instead of guessing.
+4. **Work.** Tell the agent in your own words what you want to build. It will
+   interview you before writing code (`/grill-me` forces this when it does not
+   happen on its own). Work lands on a branch, gets reviewed (next section), and
+   merges into `main`: on your machine for a local project, through a pull
+   request once the project is on GitHub.
+5. **Online, only when you want it.** A local project needs no server and no
+   staging. When you decide to put it online, the agent follows
+   `docs/DEPLOYMENT.md`: you choose the host, and a project people rely on gets
+   a staging environment before production.
+
+For the next idea, start again from a fresh copy - every project gets its own
+folder and history. The rules, agents and checks come with it; `src/` and
+`tests/` are placeholders you replace. `docs/LAB.md` is one worked example that
+builds an app stage by stage and takes it online with GitHub and Vercel; your
+own project needs neither.
+
+## The two review passes
+
+Nothing merges here on the word of the mind that wrote it. Before a change
+merges, it gets **two review passes**, each by a reviewer that did not write
+the code:
+
+1. **Logic** - does the change do the right thing, and what did the author not
+   think to check.
+2. **Security** - only holes: user input reaching a request or the page
+   unescaped, a secret in code or config, data sent where the user did not ask,
+   a public endpoint a stranger could abuse.
+
+Run them with `/cross-review` (the script `scripts/review.sh`), after committing and
+before merging:
+
+- **With both Claude Code and Codex**, the logic pass runs on the tool that did
+  NOT write the change and the security pass runs on Codex (on Claude when Codex
+  wrote it). A different model has
+  different blind spots than the model that wrote the code - that independence is
+  the value.
+- **With only one tool**, both passes run on it. The record says `same-tool`
+  when that tool also wrote the change, and `independent` when the author is
+  `other` (a person or another agent), since neither pass ran on the author.
+  With no CLI at all, open a fresh agent session on the branch and run
+  `.claude/agents/reviewer.md`, then `.claude/agents/security-reviewer.md`.
+
+The verdicts are stored for the exact commit, outside the repository files; a new
+commit needs a new review. The script runs the branch's own checks on your machine,
+so it is for your own work and your agents' work. A pull request from somebody you
+do not trust is read on GitHub and checked by CI, never checked out locally: with
+this repository's git hooks switched on, merely switching to a branch runs any
+hook it carries.
+
+Both passes return **SHIP** or **NO-SHIP** with findings. NO-SHIP findings go
+back to the author; the reviewer re-reads the fix. Both verdicts, and the reason
+for any declined finding, go where the merge is recorded: the pull request, or
+the merge commit message of a local project. Three more agents help but gate
+nothing: `critic.md` checks another agent's finished work against its brief,
+`researcher.md` checks a fact against the live source before it gets
+written down, and `ux-reviewer.md` walks a UI change as a person seeing the
+screen for the first time.
+
+## What is enforced, and what is convention
+
+An instruction file is context, not a mechanism - an agent can drift past it.
+Honesty about which rules have teeth:
+
+| Rule | What actually holds it | Honest label |
+| --- | --- | --- |
+| No commit on `main` | `.githooks/pre-commit` | **Blocks, for every tool**, once `npm ci` has enabled the hooks (in a git checkout; a ZIP download has no git and no hooks). A merge into `main` goes through. `git commit --no-verify` skips it. |
+| No push to `main` | `.githooks/pre-push` | **Blocks, for every tool**, under the same condition. The first push into an empty repository goes through. `git push --no-verify` skips it. |
+| `npm run verify` green before a push | `.githooks/pre-push` | **Blocks** a red commit when it is your clean checkout. A local project never pushes, so there the agent runs `npm run verify` before each commit instead. When the pushed commit is another branch or the tree has uncommitted or untracked files, it prints NOT VERIFIED and lets the push through; CI runs the same check on the pull request. Same `--no-verify` caveat. |
+| No secret in a commit | `.githooks/pre-commit` (gitleaks) and the CI `secrets` job | **Blocks locally only when gitleaks is installed**; otherwise it warns, and `git commit --no-verify` skips it. CI scans the whole history on every pull request - but a secret that reached GitHub is already exposed and must be replaced. |
+| Two review passes before merge | `scripts/review.sh` records verdicts; `.githooks/pre-push` checks them | **Warns only.** It never blocks. Merging unreviewed work is a choice you make, not something the tooling prevents. |
+| `npm run verify` green on every change | `.github/workflows/ci.yml` runs it on every pull request | **Runs server-side, once the project is on GitHub; a local project has no CI.** A red check is a visible signal on the PR; whether it may merge anyway depends on your repository's branch protection settings. |
+| Load context before acting | SessionStart hook prints "run /start first" | **Reminds only.** |
+| Think before changing anything | A short reminder on every message, in Claude Code (`settings.json`) and Codex (`.codex/hooks.json`) | **Reminds only.** Codex runs it after you trust the project's hooks once with `/hooks`. |
+| Subagents get the rules | SubagentStart hook `.claude/hooks/subagent-rules.sh` | **Delivers, does not enforce, in Claude Code only.** The built-in Explore and Plan agents start without `AGENTS.md`; this gives them the short version. In other tools the brief has to carry it. |
+| Decisions and lessons are written down | `/save` asks for them, `/start` reads them back | **Convention.** |
+| No force push | `.claude/settings.json` denies `git push --force ...` | **Blocks in Claude Code**, for that spelling only. `--force-with-lease` (your own branch, after a rebase) stays allowed. |
+| Everything else in `AGENTS.md` and `rules/` | The agent reading it | **Convention.** It binds by being read, which is why `AGENTS.md` is short. |
+
+## License
+
+[MIT](LICENSE). Use it, fork it, teach with it.
